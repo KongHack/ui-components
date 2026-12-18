@@ -12,12 +12,15 @@ application supplies those assets, route URLs, permissions and form handling.
 ## Install
 
 The core requires PHP 8.4 or later and has no runtime Composer dependencies.
-The repository is private. Give the environment running Composer read access
-to `KongHack/ui-components` on GitHub. From the consuming application's root,
-register the Git repository and require the stable 1.x series.
+
+If your Composer repository already lists `gcworld/ui-components`, run
+`composer require "gcworld/ui-components:^1.0"`.
+
+To install directly from the public GitHub repository, run these commands
+from your application's root directory.
 
 ```sh
-composer config repositories.ui-components vcs git@github.com:KongHack/ui-components.git
+composer config repositories.ui-components vcs https://github.com/KongHack/ui-components
 composer require "gcworld/ui-components:^1.0"
 ```
 
