@@ -4,10 +4,31 @@ Define an action once and use its label, icon and color in PHP and Twig.
 The default renderer targets Bootstrap 5 and Font Awesome 6 Solid. The host
 application supplies those assets, route URLs, permissions and form handling.
 
+### Version
+1.0.0
+
+[Release notes](CHANGELOG.md) · [GitHub release](https://github.com/KongHack/ui-components/releases/tag/1.0.0)
+
+## Install
+
+The core requires PHP 8.4 or later and has no runtime Composer dependencies.
+The repository is private. Give the environment running Composer read access
+to `KongHack/ui-components` on GitHub. From the consuming application's root,
+register the Git repository and require the stable 1.x series.
+
+```sh
+composer config repositories.ui-components vcs git@github.com:KongHack/ui-components.git
+composer require "gcworld/ui-components:^1.0"
+```
+
+Use `gcworld/ui-components:1.0.0` to pin this release. For Twig support, also
+install `twig/twig:^3.19`. Load Bootstrap 5 and Font Awesome 6 Solid in your
+application when using the default renderer.
+
 ## Try it locally
 
-The library requires PHP 8.4 or later. Its core has no runtime Composer dependencies.
-From this checkout, run the checks and print the Foundry example with Docker Compose.
+From this checkout, use Docker Compose to run the checks and print the Foundry
+example as a viewer or manager.
 
 ```sh
 ./dc run --rm php composer install
@@ -16,16 +37,10 @@ From this checkout, run the checks and print the Foundry example with Docker Com
 ./dc run --rm php php examples/foundry.php --manage
 ```
 
-To use an unpublished checkout from a sibling project, add a Composer path
-repository pointing to the checkout as seen by the PHP runtime. Both paths
-must be visible in the container if using Docker.
-
-```sh
-composer config repositories.ui-components path ../ui-components
-composer require gcworld/ui-components:dev-main
-```
-
 ## PHP
+
+Use the Composer autoloader and supply the edit URL, title and hack ID from
+your application. The Foundry definitions below are application examples.
 
 ```php
 use GCWorld\UIComponents\Action;
